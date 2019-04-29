@@ -42,3 +42,10 @@ yum install docker-ce -y
 sudo systemctl daemon-reload
 sudo systemctl restart docker
 sudo systemctl enable docker
+
+#推荐安装portainer管理docker
+docker run -d -p 9000:9000 \
+    --restart=always \
+    -v /var/run/docker.sock:/var/run/docker.sock \
+    --name main-portainer \
+    docker.io/portainer/portainer
